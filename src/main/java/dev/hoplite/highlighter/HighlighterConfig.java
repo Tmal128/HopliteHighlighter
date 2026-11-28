@@ -57,13 +57,13 @@ public final class HighlighterConfig {
             Config c = new Config();
             ItemRule coal = new ItemRule();
             coal.item = "minecraft:coal";
-            coal.background = "#FFFF00";
+            coal.background = "#808080";
             c.items.add(coal);
 
             ItemRule sword = new ItemRule();
             sword.item = "minecraft:diamond_sword";
-            sword.custom_model_data.floats = List.of(1.0f, 2.0f, 3.0f, 10.0f, 11.0f);
-            sword.custom_model_data.color = "#FF5555";
+            sword.custom_model_data.floats = "1,2,3,4";
+            sword.custom_model_data.color = "#FF3333";
             c.items.add(sword);
             return c;
         }
@@ -76,7 +76,7 @@ public final class HighlighterConfig {
     }
 
     public static final class CustomModelRule {
-        public List<Float> floats = new ArrayList<>();
+        public String floats = "";
         public String color;
     }
 

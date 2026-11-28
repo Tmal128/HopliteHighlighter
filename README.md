@@ -1,40 +1,51 @@
-# Hoplite CustomModel Highlighter — clean GitHub Actions project
+# Hoplite CustomModel Highlighter
 
-**Target:** Minecraft Java 1.21.11 / Fabric / Java 21  
-**Build:** GitHub Actions; Java does not need to be installed on your PC.
+Client-side Fabric mod for Minecraft 1.21.11. Highlights configured item slots in inventory screens only.
 
-## Create a NEW GitHub repository
+## Features
+- Per-item background colors by item ID.
+- Shared background color for a list of CustomModelData float values.
+- Sharpness border: yellow → orange → red for levels I–V; purple for VI+.
+- Protection border: cyan → blue for levels I–IV; purple for V+.
+- Fire Aspect pixel sparkle in the top-right corner.
+- Backgrounds and enchantment indicators render independently.
+- No hotbar or in-world rendering.
 
-1. Download and extract this ZIP on your PC.
-2. On GitHub, create a new empty repository, for example `HopliteCustomModelHighlighter`.
-   - Do not add a README, `.gitignore`, or license during repository creation.
-3. Open the extracted folder.
-4. Upload the **contents inside** this folder to the new repository root (not the ZIP itself).
-   - Important: include the hidden `.github` folder. On Windows File Explorer, enable **View → Show → Hidden items** if needed.
-   - The repository must contain `.github/workflows/build.yml` at exactly that path.
-   - The repository root should also contain `build.gradle`, `settings.gradle`, and `gradle.properties`.
-5. Commit the uploaded files to the `main` branch.
-6. Open **Actions** → **Build Fabric mod**. The workflow should start automatically after the commit. If not, choose **Run workflow**.
-7. When the run finishes with a green check, open it and download the artifact named **HopliteCustomModelHighlighter-JAR**.
-8. Extract the downloaded artifact and put the `.jar` in your Minecraft `mods` folder.
+## Config
+File: `.minecraft/config/hoplite-custom-model-highlighter.json`
 
-## Why this is a fresh project
+The first launch creates a default config with the requested examples: coal gray and diamond sword CustomModelData floats 1–4 red. Example structure:
 
-The source uses Fabric/Yarn class names (`DrawContext`, `HandledScreen`, `net.minecraft.screen.slot.Slot`).
-Do not copy old source files into this repository. In particular, do not add an old
-`AbstractContainerScreenMixin.java` that imports Mojang-mapped classes such as `GuiGraphics`.
+```json
+{
+  "enabled": true,
+  "items": [
+    {
+      "item": "minecraft:coal",
+      "background": "#808080",
+      "custom_model_data": { "floats": "", "color": null }
+    },
+    {
+      "item": "minecraft:diamond_sword",
+      "background": null,
+      "custom_model_data": { "floats": "1,2,3,4", "color": "#FF3333" }
+    }
+  ],
+  "enchantments": {
+    "enabled": true,
+    "sharpness": true,
+    "protection": true,
+    "fire_aspect": true
+  },
+  "render": {
+    "inventory": true,
+    "background_alpha": 90,
+    "border_width": 2
+  }
+}
+```
 
-## Configuration
+`custom_model_data.floats` is a single comma-separated string (for example `"1,2,3,4"`); every listed value shares `custom_model_data.color`. Spaces after commas are also accepted.
 
-After the mod starts once, edit:
-`.minecraft/config/hoplite-custom-model-highlighter.json`
-
-The included default config is only an example. The current source scaffold supports:
-- item-ID background rules;
-- CustomModelData float-list background rules;
-- inventory/container-slot rendering only. The hotbar/HUD mixin has been removed, so the mod does not draw highlights outside inventory screens.
-
-**Not implemented yet:** Sharpness/Protection colored borders and the Fire Aspect sparkle.
-The project is a development scaffold, not a finished release. GitHub Actions must succeed
-before installing the JAR. If the build fails, send the complete log from the first compiler
-error onward.
+## Build
+GitHub Actions workflow: **Build Fabric mod**. It uses Java 21 and Gradle 9.2.0 and uploads the JAR as `HopliteCustomModelHighlighter-JAR`.

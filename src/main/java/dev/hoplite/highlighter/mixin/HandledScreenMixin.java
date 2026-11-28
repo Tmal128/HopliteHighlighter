@@ -11,8 +11,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(HandledScreen.class)
 public abstract class HandledScreenMixin {
+    // Draw the tint before the item icon so the item remains visible.
     @Inject(method = "drawSlot", at = @At("HEAD"))
-    private void hoplite$highlightSlot(DrawContext context, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
-        HighlightRenderer.render(context, slot.getStack(), slot.x, slot.y);
+    private void hoplite$drawSlotBackground(DrawContext context, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
+        HighlightRenderer.renderBackground(context, slot.getStack(), slot.x, slot.y);
+    }
+
+    // Draw enchantment borders and the Fire Aspect sparkle over the finished slot.
+    @Inject(method = "drawSlot", at = @At("TAIL"))
+    private void hoplite$drawSlotIndicators(DrawContext context, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
+        HighlightRenderer.renderEnchantmentIndicators(context, slot.getStack(), slot.x, slot.y);
     }
 }
