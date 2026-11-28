@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "hoplite_custom_model_highlighter",
+  "version": "${version}",
+  "name": "Hoplite CustomModel Highlighter",
+  "description": "Configurable item and CustomModelData highlighting inside inventory screens only.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.hoplite.highlighter.HopliteHighlighterClient"
+    ]
+  },
+  "mixins": [
+    "hoplite_custom_model_highlighter.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
