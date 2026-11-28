@@ -88,7 +88,7 @@ public final class HighlightRenderer {
         try {
             Registry<Enchantment> registry = client.world.getRegistryManager()
                     .getOrThrow(RegistryKeys.ENCHANTMENT);
-            RegistryEntry<Enchantment> entry = registry.getEntry(key).orElse(null);
+            RegistryEntry<Enchantment> entry = registry.getEntry(key.getValue()).orElse(null);
             return entry == null ? 0 : EnchantmentHelper.getLevel(entry, stack);
         } catch (RuntimeException ignored) {
             // Avoid breaking inventory rendering if a server has an unusual registry.
