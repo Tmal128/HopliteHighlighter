@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(HandledScreen.class)
 public abstract class HandledScreenMixin {
     @Inject(method = "drawSlot", at = @At("HEAD"))
-    private void hoplite$highlightSlot(DrawContext context, Slot slot, CallbackInfo ci) {
+    private void hoplite$highlightSlot(DrawContext context, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
         HighlightRenderer.render(context, slot.getStack(), slot.x, slot.y);
     }
 }
